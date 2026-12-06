@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HARD_WHERE? Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<section id="login"><div class="hero"><span class="mark">H?</span><h1>HARD_WHERE?</h1><p>Inventory monitoring and analytics built for hardware stores.</p><ul><li>Track every item in real time</li><li>Spot fast and slow movers</li><li>Reorder before you run out</li></ul></div><form id="lf"><h2 id="lh">Welcome back</h2><p style="margin:0;color:var(--mute)">Know your stock. Decide with data.</p>
+<label>Username<input id="u" placeholder="Username" autocomplete="username"></label>
+<label>Password<input id="p" type="password" placeholder="Password" autocomplete="current-password"></label>
+<label id="cl" style="display:none">Confirm password<input id="p2" type="password" placeholder="Confirm password" autocomplete="new-password"></label>
+<div class="err" id="le"></div><button class="btn y" id="lb">Log in</button><p style="text-align:center;margin:0"><a href="#" id="lt" style="color:var(--ink);font-weight:600">New here? Create an account</a></p></form></section>
+
+<div id="app">
+<nav><h1><span class="mark">H?</span>HARD_WHERE?</h1>
+<button data-t="dash" class="on">📊&nbsp; Dashboard</button><button data-t="prod">📦&nbsp; Products</button><button data-t="move">🔁&nbsp; Stock movements</button><button data-t="rep">📄&nbsp; Reports</button>
+<div class="sp"></div><div id="who" style="color:#aebbc6;font-size:13px;padding:0 14px 8px"></div><button id="theme">🌙&nbsp; Dark mode</button><button id="out">⎋&nbsp; Log out</button></nav>
+<main>
+<section class="tab on" id="dash"><div class="top"><div><h2>Dashboard</h2><p class="sub" id="greet"></p></div><label style="display:flex;gap:8px;align-items:center">Period<select id="rng" style="width:auto"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid"><div class="card"><h3>Sales and restocks trend</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+<div class="card"><h3>Stock value by category</h3><div class="cv"><canvas id="c2"></canvas></div></div></div>
+<div class="grid"><div class="card"><h3>Reorder suggestions</h3><ul class="list" id="low"></ul></div>
+<div class="card"><h3>Fast-moving</h3><ul class="list" id="fast"></ul></div>
+<div class="card"><h3>Slow-moving</h3><ul class="list" id="slow"></ul></div>
+<div class="card"><h3>Top earners (revenue)</h3><ul class="list" id="rev"></ul></div>
+<div class="card"><h3>Weekly weather and stocking tip</h3><div id="wx" class="empty">Loading…</div></div></div></section>
+
+<section class="tab" id="prod"><div class="top"><h2>Products</h2><div style="display:flex;gap:8px"><input id="q" placeholder="Search name or SKU" style="width:200px"><select id="cf" style="width:auto"></select><button class="btn y" id="add">Add product</button></div></div>
+<div class="card wrap"><table><thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Date added</th><th>Price</th><th>Stock</th><th>Days left</th><th>Status</th><th></th></tr></thead><tbody id="pt"></tbody></table></div></section>
+
+<section class="tab" id="move"><div class="top"><h2>Stock movements</h2><button class="btn y" id="addm">Record movement</button></div>
+<div class="card wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th><th>Note</th><th></th></tr></thead><tbody id="mt"></tbody></table></div></section>
+
+<section class="tab" id="rep"><div class="top"><h2>Reports</h2></div>
+<div class="card"><h3>Inventory report</h3><p>Download every product with stock, reorder level, 30-day sales and status.</p><button class="btn y" id="csv">Download CSV</button></div></section>
+</main></div>
+
+<dialog id="pd"><form class="f" id="pf" method="dialog"><h3 id="pdt">Add product</h3>
+<div class="row2"><label>SKU<input name="sku" required></label><label>Unit<input name="unit" value="pc"></label></div>
+<label>Name<input name="name" required></label><label>Category<input name="category" list="cats" required></label><datalist id="cats"></datalist>
+<div class="row2"><label>Price (₱)<input name="price" type="number" min="0" step="0.01" required></label><label>Reorder level<input name="reorder_level" type="number" min="0" value="10" required></label></div>
+<label id="sl"><span id="slt">Opening stock</span><input name="stock" type="number" min="0" value="0"></label>
+<label>Date added<input name="date_added" id="pdate" type="date" required></label>
+<div class="err" id="pe"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn y">Save product</button></div></form></dialog>
+
+<dialog id="md"><form class="f" id="mf" method="dialog"><h3 id="mdt">Record movement</h3>
+<label>Product<select name="product_id" id="ms"></select></label>
+<div class="row2"><label>Type<select name="type"><option value="OUT">Sale (stock out)</option><option value="IN">Delivery (stock in)</option></select></label><label>Quantity<input name="qty" type="number" min="1" required></label></div>
+<label>Date<input name="date" id="mdate" type="date" required></label><label>Note<input name="note"></label><div class="err" id="me"></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn y">Save movement</button></div></form></dialog>
+<div id="toast"></div>
+
+<script src="js/app.js"></script></body></html>

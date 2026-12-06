@@ -1,0 +1,14 @@
+{
+  "name": "hard-where",
+  "version": "1.0.0",
+  "description": "HARD_WHERE? Inventory Monitoring and Analytics System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mysql2": "^3.11.0"
+  }
+}
