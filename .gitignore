@@ -1,0 +1,4 @@
+node_modules/
+hardware.db
+.env
+*.log
